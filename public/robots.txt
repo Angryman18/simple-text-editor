@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Allow all content
+Allow: /
+
+# Sitemap
+Sitemap: https://editor.engine-app.com/sitemap.xml

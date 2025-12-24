@@ -54,6 +54,7 @@ function App() {
   const [isRenaming, setIsRenaming] = useState<string | null>(null)
   const [renameError, setRenameError] = useState<string | null>(null)
   const [saveStatus, setSaveStatus] = useState<string>('')
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false)
 
   const editor = useEditor({
     extensions: [
@@ -306,8 +307,16 @@ function App() {
 
   return (
     <div className="editor-container">
+      {/* Mobile Overlay */}
+      {isSidebarOpen && (
+        <div
+          className="mobile-overlay"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+      )}
+
       {/* File Sidebar */}
-      <div className="file-sidebar">
+      <div className={`file-sidebar ${isSidebarOpen ? 'mobile-open' : ''}`}>
         <div className="file-sidebar-header">
           <h3>Files</h3>
           <button
@@ -328,6 +337,11 @@ function App() {
             >
               {isRenaming === file.id ? (
                 <div className="rename-container">
+                  <div className="file-icon-wrapper">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" className="file-icon">
+                      <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1z"/>
+                    </svg>
+                  </div>
                   <input
                     type="text"
                     defaultValue={file.name}
@@ -352,6 +366,11 @@ function App() {
                 </div>
               ) : (
                 <>
+                  <div className="file-icon-wrapper">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" className="file-icon">
+                      <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1z"/>
+                    </svg>
+                  </div>
                   <span
                     className="file-name"
                     onClick={() => switchToFile(file.id)}
@@ -393,15 +412,24 @@ function App() {
       {/* Main Editor Area */}
       <div className="main-editor-area">
         <div className="editor-toolbar">
+          <button
+            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            className="mobile-menu-button"
+            title="Toggle Files"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <path fillRule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
+            </svg>
+          </button>
           <div className="current-file-info">
             <span className="current-file-name">
               {currentFile?.name || 'No file selected'}
             </span>
-            {saveStatus && (
+            <div className={`save-status-absolute ${saveStatus ? 'visible' : ''}`}>
               <span className="save-status">
                 {saveStatus}
               </span>
-            )}
+            </div>
           </div>
           <div className="toolbar-spacer"></div>
           <div className="toolbar-group">
